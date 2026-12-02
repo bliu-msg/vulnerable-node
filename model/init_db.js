@@ -59,6 +59,20 @@ function init_db() {
         .catch(function (err) {
         });
 
+    db.none('CREATE TABLE IF NOT EXISTS private_users(id INTEGER PRIMARY KEY, username VARCHAR(100) not null, email VARCHAR(150) not null, role VARCHAR(50) not null, api_key VARCHAR(150) not null, note TEXT)')
+        .then(function () {
+            var privateUsers = dummy.privateUsers || [];
+            for (var i = 0; i < privateUsers.length; i++) {
+                var pu = privateUsers[i];
+                db.none(
+                    'INSERT INTO private_users(id, username, email, role, api_key, note) values($1, $2, $3, $4, $5, $6) ON CONFLICT (id) DO NOTHING',
+                    [pu.id, pu.username, pu.email, pu.role, pu.apiKey, pu.note]
+                ).catch(function () {
+                });
+            }
+        })
+        .catch(function (err) {
+        });
 
 }
 

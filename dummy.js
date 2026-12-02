@@ -62,6 +62,33 @@ var dummy_info = {
       "price": parseInt(Math.random() * 100),
       "image": "product_8.jpg"
     }
+  ],
+
+  "privateUsers": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@vulnerable-node.local",
+      "role": "superadmin",
+      "apiKey": "qa-fake-api-key-admin-0001",
+      "note": "Internal superadmin account (QA fixture)"
+    },
+    {
+      "id": 2,
+      "username": "roberto",
+      "email": "roberto@vulnerable-node.local",
+      "role": "customer",
+      "apiKey": "qa-fake-api-key-roberto-0002",
+      "note": "Standard customer account (QA fixture)"
+    },
+    {
+      "id": 3,
+      "username": "qa-analyst",
+      "email": "qa-analyst@vulnerable-node.local",
+      "role": "qa",
+      "apiKey": "qa-fake-api-key-analyst-0003",
+      "note": "Authenticated QA scanner test identity"
+    }
   ]
 }
 

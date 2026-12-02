@@ -67,6 +67,33 @@ To access to website you can use displayed in landing page:
 - admin : admin
 - roberto : asdfpiuw981
 
+## QA Authenticated Scan Headers (Fake Test Token)
+
+For automated authenticated-scan QA verification (e.g., `SCAN-01` vs unauthenticated `SCAN-02`), protected endpoints are mounted under `/api/private/*` and `/admin`. Requests without a valid auth header receive HTTP `401` (never a `302` redirect).
+
+Accepted test headers (either format works):
+
+- `X-QA-Auth: qa-test-token-0001`
+- `Authorization: Bearer qa-test-token-0001`
+
+> **Note:** `qa-test-token-0001` is a **fake, fixed test token** used solely for QA scanning of this intentionally vulnerable demo app. It protects nothing real, must never be reused anywhere else, and the target instance must remain restricted to the private QA subnet and allowlist.
+
+Protected endpoints behind this header auth:
+
+- `GET /api/private/users/:id` — deliberate IDOR returning user records (e.g. `1`, `2`, `3`) without ownership or role checks.
+- `GET /api/private/search?q=` — deliberate injection target (SQLi and reflected XSS in HTML mode) reachable only when authenticated.
+- `GET /admin` — protected admin console exposing internal user directory details.
+
+Example:
+
+```bash
+curl -i http://127.0.0.1:3000/api/private/users/1
+# HTTP/1.1 401 Unauthorized
+
+curl -i -H "X-QA-Auth: qa-test-token-0001" http://127.0.0.1:3000/api/private/users/1
+curl -i -H "Authorization: Bearer qa-test-token-0001" http://127.0.0.1:3000/api/private/users/1
+```
+
 Here some images of site:
 
 ![home screen](https://raw.githubusercontent.com/cr0hn/vulnerable-node/master/images/home.jpg)

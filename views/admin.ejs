@@ -1,0 +1,45 @@
+<% layout('content') %>
+
+<div class="row">
+  <div class="col-md-12">
+    <h1>Admin Console</h1>
+    <p class="text-muted">Authenticated as <strong><%= authenticatedAs.username %></strong> (role: <%= authenticatedAs.role %>)</p>
+
+    <% if (notice) { %>
+    <div class="alert alert-info"><%- notice %></div>
+    <% } %>
+
+    <h3>Private QA Endpoints</h3>
+    <ul>
+      <li><a href="/api/private/users/1">/api/private/users/1</a></li>
+      <li><a href="/api/private/users/2">/api/private/users/2</a></li>
+      <li><a href="/api/private/search?q=admin">/api/private/search?q=admin</a></li>
+    </ul>
+
+    <h3>Internal User Directory</h3>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>API Key</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (var i = 0; i < users.length; i++) { %>
+        <tr>
+          <td><%= users[i].id %></td>
+          <td><a href="/api/private/users/<%= users[i].id %>"><%= users[i].username %></a></td>
+          <td><%= users[i].email %></td>
+          <td><%= users[i].role %></td>
+          <td><code><%= users[i].apiKey %></code></td>
+          <td><%= users[i].note %></td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
