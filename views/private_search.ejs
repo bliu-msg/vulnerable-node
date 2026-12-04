@@ -1,0 +1,44 @@
+<% layout('content') %>
+
+<div class="row">
+  <div class="col-md-12">
+    <h2>Private Directory Search</h2>
+    <p>Search query: <%- query %></p>
+
+    <% if (error) { %>
+    <div class="alert alert-danger">SQL Error: <%- error %></div>
+    <% } %>
+
+    <form method="GET" action="/api/private/search" class="form-inline" style="margin-bottom: 16px;">
+      <input type="text" name="q" class="form-control" value="<%- query %>" placeholder="Search private users...">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <% if (results.length === 0) { %>
+    <p>No matching users found.</p>
+    <% } else { %>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (var i = 0; i < results.length; i++) { %>
+        <tr>
+          <td><%= results[i].id %></td>
+          <td><a href="/api/private/users/<%= results[i].id %>"><%= results[i].username %></a></td>
+          <td><%= results[i].email %></td>
+          <td><%= results[i].role %></td>
+          <td><%= results[i].note %></td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+    <% } %>
+  </div>
+</div>
